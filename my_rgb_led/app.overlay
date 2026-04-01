@@ -1,0 +1,76 @@
+/*
+ * Copyright (c) 2024-2025 Espressif Systems (Shanghai) Co., Ltd.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+#include <zephyr/dt-bindings/led/led.h>
+#include <zephyr/dt-bindings/pinctrl/esp32s3-pinctrl.h>
+
+/ {
+	aliases {
+		led-strip = &led_strip;
+	};
+};
+
+&i2s0_default {
+	group1 {
+		pinmux = <I2S0_O_SD_GPIO48>;
+	};
+};
+
+i2s_led: &i2s0 {
+	status = "okay";
+
+	dmas = <&dma 3>;
+	dma-names = "tx";
+
+	led_strip: ws2812@0 {
+		compatible = "worldsemi,ws2812-i2s";
+
+		reg = <0>;
+		chain-length = <1>;
+		color-mapping = <LED_COLOR_ID_GREEN
+							LED_COLOR_ID_RED
+							LED_COLOR_ID_BLUE>;
+		// reset-delay = <500>;
+	};
+};
+
+&dma {
+	status = "okay";
+};
+
+
+
+
+
+&pinctrl {
+    i2c0_default: i2c0_default {
+        group1 {
+            pinmux = <I2C0_SDA_GPIO16>, <I2C0_SCL_GPIO17>;
+        };
+    };
+};
+
+&i2c0 {
+    pinctrl-0 = <&i2c0_default>;
+    pinctrl-names = "default";
+    status = "okay";
+    clock-frequency = <100000>;
+
+    lcd: serlcd@27 {
+        compatible = "sparkfun,serlcd";
+        reg = <0x27>;
+        columns = <16>;
+        rows = <2>;
+        command-delay-ms = <10>;
+        special-command-delay-ms = <50>;
+    };
+};
+
+// &display@3c {
+//     compatible = "solomon,ssd1306fb";
+//     reg = <0x3C>;
+//     label = "SSD1306_DISPLAY";
+// };

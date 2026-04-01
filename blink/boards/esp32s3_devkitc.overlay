@@ -1,0 +1,13 @@
+/ {
+    rgb_led: rgb_led {
+        compatible = "worldsemi,ws2812";
+        label = "rgb_led";
+        gpios = <&gpio0 48 GPIO_ACTIVE_HIGH>;  /* GPIO48 - NOT 38! */
+        chain-length = <1>;
+        pixel-format = "grb";  /* WS2812 uses GRB order */
+    };
+};
+
+&aliases {
+    led-strip = &rgb_led;  /* Makes DT_ALIAS(led_strip) point to GPIO48 */
+};

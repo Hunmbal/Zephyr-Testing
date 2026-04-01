@@ -1,0 +1,5 @@
+west:
+  command: /home/mustafa/zephyrproject/.venv/bin/west build -p auto -b esp32s3_devkitc/esp32s3/procpu
+    .
+  topdir: /home/mustafa/zephyrproject
+  version: 1.5.0
